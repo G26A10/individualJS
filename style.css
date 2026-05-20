@@ -1,0 +1,320 @@
+/* ===========================
+   Общие стили
+=========================== */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', sans-serif;
+  background-color: #faf9f7;
+  color: #333;
+  padding: 20px;
+}
+
+
+/* ===========================
+   Шапка
+=========================== */
+
+header {
+  text-align: center;
+  padding: 40px 20px 20px;
+}
+
+header h1 {
+  font-size: 2.2rem;
+  color: #e07b39;
+  margin-bottom: 8px;
+}
+
+header p {
+  color: #999;
+  font-size: 1rem;
+}
+
+
+/* ===========================
+   Панель управления
+=========================== */
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: center;
+  align-items: center;
+  margin: 30px auto;
+  max-width: 900px;
+}
+
+/* Поле поиска */
+#searchInput {
+  padding: 10px 16px;
+  border: 2px solid #e8e3dd;
+  border-radius: 25px;
+  font-size: 0.95rem;
+  outline: none;
+  width: 240px;
+  background: #fff;
+  transition: border-color 0.2s;
+}
+
+#searchInput:focus {
+  border-color: #e07b39;
+}
+
+/* Кнопки фильтров */
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.filter-btn {
+  padding: 8px 18px;
+  border: 2px solid #e8e3dd;
+  border-radius: 25px;
+  background: #fff;
+  cursor: pointer;
+  font-size: 0.9rem;
+  color: #666;
+  transition: all 0.2s;
+}
+
+.filter-btn:hover {
+  border-color: #e07b39;
+  color: #e07b39;
+}
+
+/* Активная кнопка фильтра */
+.filter-btn.active {
+  background-color: #e07b39;
+  border-color: #e07b39;
+  color: #fff;
+}
+
+/* Выпадающий список сортировки */
+#sortSelect {
+  padding: 10px 14px;
+  border: 2px solid #e8e3dd;
+  border-radius: 25px;
+  font-size: 0.9rem;
+  background: #fff;
+  color: #666;
+  cursor: pointer;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+#sortSelect:focus {
+  border-color: #e07b39;
+}
+
+
+/* ===========================
+   Сетка карточек
+=========================== */
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 24px;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 10px;
+}
+
+
+/* ===========================
+   Карточка
+=========================== */
+
+.card {
+  background: #fff;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.07);
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+  /* Анимация появления */
+  animation: fadeIn 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+}
+
+/* Картинка внутри карточки */
+.card img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  display: block;
+}
+
+/* Текст карточки */
+.card-body {
+  padding: 14px 16px;
+}
+
+.card-body h3 {
+  font-size: 1rem;
+  color: #333;
+  margin-bottom: 4px;
+}
+
+.card-body .category {
+  font-size: 0.8rem;
+  color: #e07b39;
+  background: #fff4ee;
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 20px;
+  margin-bottom: 6px;
+}
+
+.card-body .calories {
+  font-size: 0.85rem;
+  color: #aaa;
+}
+
+
+/* ===========================
+   Сообщение "ничего не найдено"
+=========================== */
+
+.empty-message {
+  text-align: center;
+  font-size: 1.1rem;
+  color: #aaa;
+  margin-top: 60px;
+}
+
+
+/* ===========================
+   Модальное окно
+=========================== */
+
+.modal {
+  display: none; /* скрыто по умолчанию */
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  z-index: 100;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Когда модалка открыта — показываем flex */
+.modal.open {
+  display: flex;
+}
+
+.modal-content {
+  background: #fff;
+  border-radius: 20px;
+  max-width: 520px;
+  width: 90%;
+  overflow: hidden;
+  position: relative;
+  animation: popIn 0.25s ease;
+}
+
+.modal-content img {
+  width: 100%;
+  max-height: 320px;
+  object-fit: cover;
+}
+
+.modal-info {
+  padding: 20px 24px 24px;
+}
+
+.modal-info h2 {
+  font-size: 1.3rem;
+  margin-bottom: 8px;
+  color: #333;
+}
+
+.modal-info p {
+  font-size: 0.9rem;
+  color: #777;
+  margin-bottom: 6px;
+  line-height: 1.5;
+}
+
+/* Кнопка закрытия */
+.modal-close {
+  position: absolute;
+  top: 12px;
+  right: 14px;
+  background: rgba(255,255,255,0.85);
+  border: none;
+  font-size: 1.1rem;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  cursor: pointer;
+  color: #555;
+  transition: background 0.2s;
+}
+
+.modal-close:hover {
+  background: #fff;
+}
+
+
+/* ===========================
+   Анимации
+=========================== */
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes popIn {
+  from {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+
+/* ===========================
+   Адаптив для телефонов
+=========================== */
+
+@media (max-width: 600px) {
+  header h1 {
+    font-size: 1.6rem;
+  }
+
+  #searchInput {
+    width: 100%;
+  }
+
+  .controls {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  #sortSelect {
+    width: 100%;
+  }
+}

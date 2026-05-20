@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Галерея еды</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Шапка сайта -->
+  <header>
+    <h1>Галерея еды</h1>
+    <p>Еда,еда и еда</p>
+  </header>
+
+  <!-- Панель управления: поиск + фильтры + сортировка -->
+  <div class="controls">
+
+    <!-- Поле поиска -->
+    <input
+      type="text"
+      id="searchInput"
+      placeholder="Поиск по названию..."
+    />
+
+    <!-- Кнопки фильтрации по категориям -->
+    <div class="filters">
+      <button class="filter-btn active" data-category="all">Все</button>
+      <button class="filter-btn" data-category="Завтрак">Завтрак</button>
+      <button class="filter-btn" data-category="Обед">Обед</button>
+      <button class="filter-btn" data-category="Ужин">Ужин</button>
+      <button class="filter-btn" data-category="Десерт">Десерт</button>
+    </div>
+
+    <!-- Сортировка -->
+    <select id="sortSelect">
+      <option value="default">Сортировка: по умолчанию</option>
+      <option value="name-asc">По названию (А → Я)</option>
+      <option value="name-desc">По названию (Я → А)</option>
+      <option value="calories-asc">По калориям ↑</option>
+      <option value="calories-desc">По калориям ↓</option>
+    </select>
+
+  </div>
+
+  <!-- Сообщение если ничего не найдено -->
+  <p id="emptyMessage" class="empty-message" style="display: none;">
+     Ничего не найдено.
+  </p>
+
+  <!-- Сетка карточек с едой -->
+  <div class="gallery" id="gallery">
+    <!-- Карточки генерируются через JavaScript -->
+  </div>
+
+  <!-- Модальное окно для просмотра фото -->
+  <div class="modal" id="modal">
+    <div class="modal-content">
+      <button class="modal-close" id="modalClose">✕</button>
+      <img id="modalImage" src="" alt="" />
+      <div class="modal-info">
+        <h2 id="modalTitle"></h2>
+        <p id="modalCategory"></p>
+        <p id="modalCalories"></p>
+        <p id="modalDescription"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Подключаем JavaScript модули -->
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+
+</body>
+</html>
